@@ -4,7 +4,7 @@ namespace Theme;
 
 class Theme extends Singleton
 {
-	const VERSION = '2.0.23';
+	const VERSION = '2.0.24';
 	
 	protected function __construct()
 	{
