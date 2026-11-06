@@ -14,7 +14,7 @@ class Front extends Singleton
 
 		add_filter( 'algolia_wc_should_display_instantsearch', function( $show ){
 
-			if( is_shop() ){
+			if( function_exists('is_shop') && is_shop() ){
 				return true;
 			}
 			return $show;

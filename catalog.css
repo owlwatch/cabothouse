@@ -1,0 +1,11 @@
+.chx-catalog-page { padding-top: 3rem; padding-bottom: 3rem; }
+.chx-catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.chx-catalog-grid article { min-width: 0; text-align: center; }
+.chx-catalog-grid img { width: 100%; height: auto; object-fit: contain; }
+.chx-catalog-grid h2 { margin-top: 1rem; font-size: 1.5rem; }
+.chx-brand-grid img { height: 10rem; }
+.chx-catalog-item { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2rem; }
+.chx-catalog-images img { width: 100%; height: auto; margin-bottom: 1rem; }
+@media (max-width: 767px) {
+    .chx-catalog-grid, .chx-catalog-item { grid-template-columns: 1fr; }
+}

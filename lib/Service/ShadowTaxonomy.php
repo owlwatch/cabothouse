@@ -46,7 +46,7 @@ class ShadowTaxonomy
 		// sync on taxonomy events
 		add_action( 'created_'.$this->taxonomy, [$this, 'onTermCreated'], 10, 2 );
 		add_action( 'edited_'.$this->taxonomy, [$this, 'onTermEdited'], 10, 2 );
-		add_action( 'deleted_'.$this->taxonomy, [$this, 'onTermDeleted'], 10, 4 );
+		add_action( 'delete_'.$this->taxonomy, [$this, 'onTermDeleted'], 10, 4 );
 	}
 
 	public function registerTaxonomy( )
@@ -219,13 +219,13 @@ class ShadowTaxonomy
 			if( $post->post_name !== $term->slug ){
 				$update['slug'] = $post->post_name;
 			}
-			if( $post->post_title !== $term->name ){
+			if( $post->post_title !== html_entity_decode($term->name, ENT_QUOTES, 'UTF-8') ){
 				$update['name'] = $post->post_title;
 			}
 			if( $post->post_content !== $term->description ){
 				$update['description'] = $post->post_content;
 			}
-			wp_update_term( $term->term_id, $term->taxonomy, $update );
+			if ($update) { wp_update_term( $term->term_id, $term->taxonomy, $update ); }
 			update_post_meta( $post_id, $this->getPostMetaKey(), $term->term_id );
 		}
 
@@ -257,7 +257,7 @@ class ShadowTaxonomy
 		}
 		$this->isTrigger = true;
 		$term = $this->getTerm( $post_id );
-		wp_delete_term( $term->term_id, $term->taxonomy );
+		if ($term && !is_wp_error($term)) { wp_delete_term( $term->term_id, $term->taxonomy ); }
 		$this->isTrigger = false;
 	}
 
@@ -272,6 +272,8 @@ class ShadowTaxonomy
 		if( $this->isTrigger ){
 			return;
 		}
+		$term = get_term($term_id, $this->taxonomy);
+		if (!$term || is_wp_error($term)) { return; }
 		$this->isTrigger = true;
 		$post = $this->getPost( $term_id );
 		if( !$post ){
@@ -280,7 +282,7 @@ class ShadowTaxonomy
 			$args = [
 				'post_type' => $this->post_type,
 				'post_status' => 'publish',
-				'post_title' => $term->name,
+				'post_title' => html_entity_decode($term->name, ENT_QUOTES, 'UTF-8'),
 				'post_name' => $term->slug,
 				'post_content' => $term->description
 			];
@@ -290,7 +292,7 @@ class ShadowTaxonomy
 		else {
 			$args = [
 				'ID' => $post->ID,
-				'post_title' => $term->name,
+				'post_title' => html_entity_decode($term->name, ENT_QUOTES, 'UTF-8'),
 				'post_name' => $term->slug,
 				'post_content' => $term->description
 			];
@@ -315,7 +317,7 @@ class ShadowTaxonomy
 		$this->isTrigger = true;
 		$post = $this->getPost( $term_id );
 		if( $post ){
-			wp_delete_post( $post->ID );
+			wp_trash_post( $post->ID );
 		}
 		$this->isTrigger = false;
 	}

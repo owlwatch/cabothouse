@@ -4,7 +4,7 @@ namespace Theme;
 
 class Theme extends Singleton
 {
-	const VERSION = '2.0.25';
+	const VERSION = '2.0.26';
 	
 	protected function __construct()
 	{
@@ -32,6 +32,7 @@ class Theme extends Singleton
 		PostType\Manufacturer::init();
 
 		Taxonomy\Location::init();
+		Taxonomy\Brand::init();
 
 		Service\ShadowTaxonomy::register(
 			PostType\Manufacturer::NAME,
@@ -58,6 +59,7 @@ class Theme extends Singleton
 	{
 		Service\GravityForms::init();
 		Service\CollectionService::init();
+		Service\Catalog::init();
 	}
 
 	public function registerSidebars()
