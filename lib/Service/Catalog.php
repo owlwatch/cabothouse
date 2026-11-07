@@ -74,6 +74,10 @@ class Catalog extends Singleton
     {
         if (self::enabled()) {
             wp_enqueue_style('cabothouse-catalog', get_stylesheet_directory_uri() . '/catalog.css', [], \Theme\Theme::VERSION);
+            // Match the original product layout; enqueue before the page header.
+            if (is_singular('product') && function_exists('gravity_form_enqueue_scripts')) {
+                gravity_form_enqueue_scripts(25, false);
+            }
         }
     }
 

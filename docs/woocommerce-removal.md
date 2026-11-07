@@ -34,3 +34,9 @@ Keep the stored posts, terms, metadata, permalink options and role capabilities.
 ## Existing gallery formatting issue
 
 The lightbox title displays literal `<h4>` markup on both the live production baseline and the local clone. Image loading, next-image navigation and inquiry context work. Caption formatting is a separate pre-existing issue; gallery JavaScript is not changed here. No inquiry was submitted during verification.
+
+## Embedded product inquiry
+
+The native product template reuses Gravity Forms form 25 (Inquire About This Item), matching the original Theme Builder layout 26298. Its title, fields, product-title merge tags, confirmation, notification and Mailchimp feed settings are preserved. Form assets enqueue before the header on native product pages; the footer contact widget remains separate.
+
+Verified on all three published product pages with WooCommerce inactive: embedded form, populated inquiry text and hidden product title. Browser inspection confirmed the form beside the product details. Required-field validation rejected empty input. An isolated synthetic submission, with notifications and feeds suppressed, was rejected by the existing reCAPTCHA; successful entry creation and notification delivery therefore remain unverified. No outbound requests or notifications were emitted, and persisted form/feed configuration was unchanged. The 31 catalog regression checks still pass.

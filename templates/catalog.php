@@ -20,7 +20,13 @@ if (is_tax()) {
         <div><h1><?php the_title(); ?></h1>
             <?php echo \Theme\Service\Catalog::description(get_the_ID()); ?>
             <?php echo get_the_term_list(get_the_ID(), 'product_cat', '<p>', ', ', '</p>'); ?>
-            <p><a href="<?php echo esc_url(home_url('/contactus/')); ?>"><?php esc_html_e('Ask a designer about this piece', 'cabothouse'); ?></a></p>
+            <div class="chx-catalog-inquiry">
+                <?php if (shortcode_exists('gravityform')) : ?>
+                    <?php echo do_shortcode('[gravityform id="25" title="true"]'); ?>
+                <?php else : ?>
+                    <p><a href="<?php echo esc_url(home_url('/contactus/')); ?>"><?php esc_html_e('Ask a designer about this piece', 'cabothouse'); ?></a></p>
+                <?php endif; ?>
+            </div>
         </div>
     </article>
 <?php endwhile; else : ?>
